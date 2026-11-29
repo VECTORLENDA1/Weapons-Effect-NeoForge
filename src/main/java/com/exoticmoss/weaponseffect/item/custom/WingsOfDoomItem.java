@@ -38,11 +38,11 @@ public class WingsOfDoomItem extends net.minecraft.world.item.SwordItem implemen
         WeaponLevels.rewardNormalHit(stack, attacker);
         target.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 4), attacker);
         target.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 4), attacker);
-        target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 3), attacker);
+        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 3), attacker);
         target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 4), attacker);
         target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 4), attacker);
         target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 5), attacker);
-        target.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 100, 3), attacker);
+        target.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 100, 3), attacker);
 
         if (target.level() instanceof ServerLevel serverLevel) {
             if (!target.fireImmune()) {

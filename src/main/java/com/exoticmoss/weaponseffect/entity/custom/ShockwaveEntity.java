@@ -97,9 +97,9 @@ public class ShockwaveEntity extends Entity {
             // Every mob touching the sphere gets the full damage
             if (closestPoint(mob.getBoundingBox(), center).distanceTo(center) > radius) continue;
 
-            mob.hurtServer(level, source, blast.damage());
+            mob.hurt(source, blast.damage());
             if (blast.stunSeconds() > 0) {
-                mob.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, blast.stunSeconds() * 20, 10), blast.owner());
+                mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, blast.stunSeconds() * 20, 10), blast.owner());
             }
             if (blast.knockback() > 0 || blast.knockUp() > 0) {
                 Vec3 away = mob.position().subtract(center).multiply(1, 0, 1).normalize().scale(blast.knockback());
@@ -136,7 +136,7 @@ public class ShockwaveEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 }

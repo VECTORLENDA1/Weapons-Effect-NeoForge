@@ -139,7 +139,7 @@ public class PoisonCloudEntity extends Entity {
             int wither = WeaponLevels.pick(WITHER_SECONDS, weaponLevel);
             if (wither > 0) mob.addEffect(new MobEffectInstance(MobEffects.WITHER, wither * 20, 1), owner);
             int nausea = WeaponLevels.pick(NAUSEA_SECONDS, weaponLevel);
-            if (nausea > 0) mob.addEffect(new MobEffectInstance(MobEffects.NAUSEA, nausea * 20, 0), owner);
+            if (nausea > 0) mob.addEffect(new MobEffectInstance(MobEffects.CONFUSION, nausea * 20, 0), owner);
             if (owner != null) WeaponLevels.reward(owner, ModItems.POISON_SWORD.get(), mob);
         }
     }
@@ -164,7 +164,7 @@ public class PoisonCloudEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 }

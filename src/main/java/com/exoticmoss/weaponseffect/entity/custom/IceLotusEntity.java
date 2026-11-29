@@ -79,8 +79,8 @@ public class IceLotusEntity extends Entity {
         DamageSource source = owner instanceof Player player ? this.damageSources().playerAttack(player) : this.damageSources().freeze();
         for (LivingEntity mob : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(EXPLOSION_RADIUS))) {
             if (mob == owner || mob.position().distanceTo(this.position()) > EXPLOSION_RADIUS + mob.getBbWidth() / 2) continue;
-            mob.hurtServer(level, source, EXPLOSION_DAMAGE);
-            mob.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, FREEZE_SECONDS * 20, 3), owner);
+            mob.hurt(source, EXPLOSION_DAMAGE);
+            mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, FREEZE_SECONDS * 20, 3), owner);
             Freeze.apply(mob, FREEZE_SECONDS);
             if (owner != null) WeaponLevels.reward(owner, ModItems.ICE_SWORD.get(), mob);
         }
@@ -110,7 +110,7 @@ public class IceLotusEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 }

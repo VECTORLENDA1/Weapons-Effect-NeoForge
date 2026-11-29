@@ -70,7 +70,7 @@ public class SmokeBombEntity extends Entity {
 
         owner.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, WeaponLevels.pick(INVISIBILITY_SECONDS, weaponLevel) * 20, 0, false, false, true));
         int speed = WeaponLevels.pick(SPEED_SECONDS, weaponLevel);
-        if (speed > 0) owner.addEffect(new MobEffectInstance(MobEffects.SPEED, speed * 20, 1));
+        if (speed > 0) owner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, speed * 20, 1));
         level.playSound(null, owner.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.5F, 1.8F);
         level.playSound(null, owner.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 1.2F, 0.6F);
         smoke.affectMobs(level, true);
@@ -143,7 +143,7 @@ public class SmokeBombEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 }

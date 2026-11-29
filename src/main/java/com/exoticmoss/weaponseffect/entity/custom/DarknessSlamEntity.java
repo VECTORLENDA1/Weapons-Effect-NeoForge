@@ -160,7 +160,7 @@ public class DarknessSlamEntity extends Entity {
                 mob -> mob != owner && !(mob instanceof Player)
                         && mob.position().subtract(this.position()).horizontalDistance() <= radius + mob.getBbWidth() / 2)) {
             mob.addEffect(new MobEffectInstance(ModEffect.DISORIENTED, WeaponLevels.pick(DISORIENTED_SECONDS, weaponLevel) * 20, 0), owner);
-            if (slowness > 0) mob.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, slowness * 20, 2), owner);
+            if (slowness > 0) mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowness * 20, 2), owner);
             if (rewarded.add(mob)) WeaponLevels.reward(owner, ModItems.DARKNESS_MACE.get(), mob);
         }
     }
@@ -186,7 +186,7 @@ public class DarknessSlamEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 }

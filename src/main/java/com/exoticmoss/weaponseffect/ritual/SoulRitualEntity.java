@@ -23,9 +23,9 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -68,16 +68,16 @@ public class SoulRitualEntity extends Entity {
     public static final int[] FIRST_WAVE_MONSTERS = {4, 5, 6, 7};
     /// The monsters of the waves for each level (a random one each time).
     public static final List<List<EntityType<? extends Mob>>> MONSTERS = List.of(
-            List.of(EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.SPIDER),
-            List.of(EntityTypes.ZOMBIE, EntityTypes.HUSK, EntityTypes.STRAY, EntityTypes.SPIDER, EntityTypes.WITCH),
-            List.of(EntityTypes.WITHER_SKELETON, EntityTypes.BLAZE, EntityTypes.VINDICATOR, EntityTypes.PILLAGER, EntityTypes.BOGGED),
-            List.of(EntityTypes.WITHER_SKELETON, EntityTypes.BLAZE, EntityTypes.VINDICATOR, EntityTypes.PIGLIN_BRUTE, EntityTypes.EVOKER));
+            List.of(EntityType.ZOMBIE, EntityType.SKELETON, EntityType.SPIDER),
+            List.of(EntityType.ZOMBIE, EntityType.HUSK, EntityType.STRAY, EntityType.SPIDER, EntityType.WITCH),
+            List.of(EntityType.WITHER_SKELETON, EntityType.BLAZE, EntityType.VINDICATOR, EntityType.PILLAGER, EntityType.BOGGED),
+            List.of(EntityType.WITHER_SKELETON, EntityType.BLAZE, EntityType.VINDICATOR, EntityType.PIGLIN_BRUTE, EntityType.EVOKER));
     /// Extra monsters in the LAST wave for each level (the "bosses" of the ritual).
     public static final List<List<EntityType<? extends Mob>>> LAST_WAVE_BOSSES = List.of(
             List.of(),
-            List.of(EntityTypes.WITCH),
-            List.of(EntityTypes.RAVAGER),
-            List.of(EntityTypes.RAVAGER, EntityTypes.EVOKER));
+            List.of(EntityType.WITCH),
+            List.of(EntityType.RAVAGER),
+            List.of(EntityType.RAVAGER, EntityType.EVOKER));
     /// Times (ticks, 20 = 1 second): the dome opening, the pause before each wave, the weapon absorbing the souls at the end.
     public static final int OPENING_TICKS = 40;
     public static final int WAVE_DELAY_TICKS = 60;
@@ -136,7 +136,7 @@ public class SoulRitualEntity extends Entity {
     /// Tries to start a ritual on the Gravity Core at "core" with the weapon in the player's main hand.
     /// Tells the player why when it can't start.
     public static void tryStart(ServerPlayer player, BlockPos core, int tier) {
-        ServerLevel level = player.level();
+        ServerLevel level = player.serverLevel();
         ItemStack weapon = player.getMainHandItem();
         int weaponLevel = WeaponLevels.level(weapon);
 
@@ -189,7 +189,7 @@ public class SoulRitualEntity extends Entity {
             "block.simpleores.gravity_core_pulsar", "block.simpleores.gravity_core_black_hole"};
 
     private static void fail(Player player, String message, Object... args) {
-        player.sendOverlayMessage(Component.translatable(message, args).withStyle(ChatFormatting.RED));
+        player.displayClientMessage(Component.translatable(message, args).withStyle(ChatFormatting.RED), true);
     }
 
     private static int countSoulCores(Player player) {
@@ -314,7 +314,7 @@ public class SoulRitualEntity extends Entity {
                 double distance = DOME_RADIUS * (0.5 + 0.4 * level.getRandom().nextDouble());
                 BlockPos pos = BlockPos.containing(this.getX() + Math.cos(angle) * distance, this.getY(), this.getZ() + Math.sin(angle) * distance);
                 if (!level.noCollision(type.getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))) continue;
-                Mob mob = type.spawn(level, pos, EntitySpawnReason.EVENT);
+                Mob mob = type.spawn(level, pos, MobSpawnType.EVENT);
                 if (mob == null) continue;
                 mob.setPersistenceRequired();
                 // no burning in the sun, and they go straight for the player
@@ -520,7 +520,7 @@ public class SoulRitualEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 }

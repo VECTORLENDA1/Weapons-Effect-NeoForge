@@ -139,7 +139,8 @@ dependencies {
 
     // Simple Ores is REQUIRED (the weapons are crafted in its Gravity Core).
     // To test in runClient, put the Simple Ores jar (26.2) in the "libs" folder.
-    localRuntime fileTree(dir: 'libs', include: '*.jar')
+    // Only the jars made for this Minecraft version are loaded (e.g. simpleores-3.0.0-26.2.jar), so 1.21.1 jars can stay in the same folder
+    localRuntime fileTree(dir: 'libs', include: "*-${minecraft_version}*.jar")
 
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar

@@ -2,20 +2,20 @@ package com.exoticmoss.weaponseffect.entity.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.EntityRenderer;
+import com.exoticmoss.weaponseffect.util.render.SubmitNodeCollector;
+import com.exoticmoss.weaponseffect.util.render.StateEntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.ThrownTridentRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
+import com.exoticmoss.weaponseffect.util.render.RenderTypes;
+import com.exoticmoss.weaponseffect.util.render.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Unit;
 import net.minecraft.world.phys.AABB;
 import com.exoticmoss.weaponseffect.entity.custom.LanceProjectileEntity;
 
 /// Draws the thrown Lance (same idea as the vanilla ThrownTridentRenderer).
-public class LanceProjectileRenderer extends EntityRenderer<LanceProjectileEntity, LanceProjectileRenderer.State> {
+public class LanceProjectileRenderer extends StateEntityRenderer<LanceProjectileEntity, LanceProjectileRenderer.State> {
     /// The render state of the trident, plus the size (the giant lance of level V is bigger).
     public static class State extends ThrownTridentRenderState {
         float scale = 1;

@@ -2,17 +2,17 @@ package com.exoticmoss.weaponseffect.client.renderer;
 
 import com.exoticmoss.weaponseffect.entity.custom.ShockwaveEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.EntityRenderer;
+import com.exoticmoss.weaponseffect.util.render.SubmitNodeCollector;
+import com.exoticmoss.weaponseffect.util.render.StateEntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.util.ARGB;
+import com.exoticmoss.weaponseffect.util.render.EntityRenderState;
+import com.exoticmoss.weaponseffect.util.render.CameraRenderState;
+import com.exoticmoss.weaponseffect.util.render.ARGB;
 import net.minecraft.world.phys.AABB;
 
 /// Draws a shockwave in 3D: a dome that grows to the size of the explosion (the same size where
 /// mobs get hurt) and a ring on the ground, both fading. The color comes from the explosion.
-public class ShockwaveRenderer extends EntityRenderer<ShockwaveEntity, ShockwaveRenderer.State> {
+public class ShockwaveRenderer extends StateEntityRenderer<ShockwaveEntity, ShockwaveRenderer.State> {
     /// How flat the dome is (1 = a full ball, smaller = flatter).
     private static final float DOME_HEIGHT = 0.6F;
 

@@ -34,7 +34,7 @@ public final class Abilities {
     public static InteractionResult use(Level level, Player player, InteractionHand hand, int[] cooldowns, String cooldownMessage,
                                         Condition condition, String conditionMessage, Ability ability) {
         ItemStack weapon = player.getItemInHand(hand);
-        if (player.getCooldowns().isOnCooldown(weapon)) {
+        if (player.getCooldowns().isOnCooldown(weapon.getItem())) {
             if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable(cooldownMessage));
             return InteractionResult.FAIL;
         }
@@ -47,8 +47,16 @@ public final class Abilities {
             return InteractionResult.FAIL;
         }
         int cooldown = WeaponLevels.pick(cooldowns, weaponLevel);
-        if (cooldown > 0) player.getCooldowns().addCooldown(weapon, cooldown);
+        if (cooldown > 0) player.getCooldowns().addCooldown(weapon.getItem(), cooldown);
         ability.run(serverLevel, player, weapon, weaponLevel);
         return InteractionResult.SUCCESS;
+    }
+
+    /// The result of the ability as Minecraft 1.21.1 wants it from Item.use.
+    public static net.minecraft.world.InteractionResultHolder<ItemStack> holder(InteractionResult result, ItemStack stack) {
+        if (result == InteractionResult.SUCCESS || result == InteractionResult.SUCCESS_NO_ITEM_USED) return net.minecraft.world.InteractionResultHolder.success(stack);
+        if (result == InteractionResult.CONSUME || result == InteractionResult.CONSUME_PARTIAL) return net.minecraft.world.InteractionResultHolder.consume(stack);
+        if (result == InteractionResult.FAIL) return net.minecraft.world.InteractionResultHolder.fail(stack);
+        return net.minecraft.world.InteractionResultHolder.pass(stack);
     }
 }

@@ -4,17 +4,17 @@ import com.exoticmoss.weaponseffect.entity.custom.IceLotusEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.EntityRenderer;
+import com.exoticmoss.weaponseffect.util.render.SubmitNodeCollector;
+import com.exoticmoss.weaponseffect.util.render.StateEntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
+import com.exoticmoss.weaponseffect.util.render.EntityRenderState;
+import com.exoticmoss.weaponseffect.util.render.CameraRenderState;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
 
 /// Draws an ice lotus in 3D: an outer ring of wide ice petals and an inner ring of smaller, more
 /// closed petals, light blue and see-through. It opens when it grows and closes before it disappears.
-public class IceLotusRenderer extends EntityRenderer<IceLotusEntity, IceLotusRenderer.State> {
+public class IceLotusRenderer extends StateEntityRenderer<IceLotusEntity, IceLotusRenderer.State> {
     /// Petals of each ring, their length and width (blocks), and how open they are (degrees up from the ground).
     private static final int OUTER_PETALS = 8, INNER_PETALS = 5;
     private static final float OUTER_LENGTH = 0.55F, INNER_LENGTH = 0.38F;

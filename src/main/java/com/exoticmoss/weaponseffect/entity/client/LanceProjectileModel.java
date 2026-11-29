@@ -5,14 +5,14 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.resources.Identifier;
+import com.exoticmoss.weaponseffect.util.render.RenderTypes;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Unit;
 
 /// 3D model of the thrown Lance (same idea as the vanilla TridentModel).
 public class LanceProjectileModel extends Model<Unit> {
-    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(Identifier.fromNamespaceAndPath("weaponseffect", "lance_entity"), "main");
-    public static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("weaponseffect", "textures/entity/lance/lance_entity.png");
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("weaponseffect", "lance_entity"), "main");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("weaponseffect", "textures/entity/lance/lance_entity.png");
 
     public LanceProjectileModel(ModelPart root) {
         super(root, RenderTypes::entityCutout);

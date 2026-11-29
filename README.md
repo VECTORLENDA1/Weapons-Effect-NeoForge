@@ -4,7 +4,7 @@ Weapons Effect (NeoForge 26.2)
 Weapons with effects and abilities, made with the ores of **Simple Ores**.
 
 - Minecraft **26.2**, NeoForge **26.2.0.88**, Java **25**
-- **Requires Simple Ores** (26.2, version `2.0.0-26.2` or newer)
+- **Requires Simple Ores** (26.2, version `3.0.0-26.2` or newer)
 - Optional: **JEI** 26.2
 
 Crafting: the Gravity Core
@@ -44,5 +44,6 @@ every weapon with the core it needs and what it does.
 Development
 ==========
 
-`./gradlew build` builds the mod. To test it with `./gradlew runClient`, put the
-Simple Ores jar (26.2) in a `libs` folder: every jar there is loaded in the dev run.
+`./gradlew build` builds the mod. To test it with `./gradlew runClient`, run `build` once
+in the Simple Ores project next to this one (26.2 version): its jar is loaded in the dev run.
+Jars in a `libs` folder are loaded too, except the ones made for 1.21.1.

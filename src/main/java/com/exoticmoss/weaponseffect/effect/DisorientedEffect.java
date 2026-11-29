@@ -26,7 +26,7 @@ public class DisorientedEffect extends MobEffect {
     }
 
     @Override
-    public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+    public boolean applyEffectTick(ServerLevel level, LivingEntity entity, int amplifier) {
         if (!(entity instanceof Mob mob)) return true;
         mob.setTarget(null);
         if (mob.tickCount % TURN_TICKS == 0) {

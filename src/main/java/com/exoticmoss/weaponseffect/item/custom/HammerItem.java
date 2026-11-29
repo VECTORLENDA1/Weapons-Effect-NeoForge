@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.phys.Vec3;
 
@@ -26,7 +27,7 @@ import java.util.function.Consumer;
 ///  - Level V: a second, bigger explosion a moment after the first one.
 ///
 /// TABLES: one number for each level { I, II, III, IV, V }.
-public class HammerItem extends net.minecraft.world.item.SwordItem implements AbilityWeapon {
+public class HammerItem extends Item implements AbilityWeapon {
     // ---------------------------------------------------------------- normal hits
     /// Slowness given when hitting a mob: seconds and level (0 = Slowness I, 3 = Slowness IV...).
     private static final int HIT_SLOWNESS_SECONDS = 10;
@@ -49,26 +50,26 @@ public class HammerItem extends net.minecraft.world.item.SwordItem implements Ab
     /// Color of the 3D shockwave (0xAARRGGBB).
     private static final int SHOCKWAVE_COLOR = 0x60E8F0FF;
 
-    public HammerItem(net.minecraft.world.item.Tier tier, Properties properties) {
-        super(tier, properties);
+    public HammerItem(Properties properties) {
+        super(properties);
     }
 
     @Override
-    public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+    public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         WeaponLevels.rewardNormalHit(stack, attacker);
-        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, HIT_SLOWNESS_SECONDS * 20, HIT_SLOWNESS_AMPLIFIER), attacker);
-        return super.hurtEnemy(stack, target, attacker);
+        target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, HIT_SLOWNESS_SECONDS * 20, HIT_SLOWNESS_AMPLIFIER), attacker);
+        super.hurtEnemy(stack, target, attacker);
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("hammer.tooltip").withStyle(ChatFormatting.WHITE));
-        tooltip.add(Component.translatable("hammer.line.2"));
-        tooltip.add(Component.translatable("hammer.ability").withStyle(ChatFormatting.WHITE));
-        tooltip.add(Component.translatable("hammer.ability.name").withStyle(ChatFormatting.WHITE));
-        tooltip.add(Component.translatable("hammer.line.3"));
-        tooltip.add(Component.translatable("hammer.ability.description").withStyle(ChatFormatting.WHITE));
-        super.appendHoverText(stack, context, tooltip, flag);
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
+        tooltip.accept(Component.translatable("hammer.tooltip").withStyle(ChatFormatting.WHITE));
+        tooltip.accept(Component.translatable("hammer.line.2"));
+        tooltip.accept(Component.translatable("hammer.ability").withStyle(ChatFormatting.WHITE));
+        tooltip.accept(Component.translatable("hammer.ability.name").withStyle(ChatFormatting.WHITE));
+        tooltip.accept(Component.translatable("hammer.line.3"));
+        tooltip.accept(Component.translatable("hammer.ability.description").withStyle(ChatFormatting.WHITE));
+        super.appendHoverText(stack, context, display, tooltip, flag);
     }
 
     // Right-click on a block: the explosion on top of it
@@ -78,13 +79,13 @@ public class HammerItem extends net.minecraft.world.item.SwordItem implements Ab
         ItemStack stack = context.getItemInHand();
         if (player == null) return InteractionResult.PASS;
 
-        if (player.getCooldowns().isOnCooldown(stack.getItem())) {
-            if (!context.getLevel().isClientSide()) player.displayClientMessage(Component.translatable("item.hammer.cooldown"), true);
+        if (player.getCooldowns().isOnCooldown(stack)) {
+            if (!context.getLevel().isClientSide()) player.sendOverlayMessage(Component.translatable("item.hammer.cooldown"));
             return InteractionResult.FAIL;
         }
         int level = WeaponLevels.level(stack);
         int cooldown = WeaponLevels.pick(COOLDOWN_TICKS, level);
-        if (cooldown > 0) player.getCooldowns().addCooldown(stack.getItem(), cooldown);
+        if (cooldown > 0) player.getCooldowns().addCooldown(stack, cooldown);
 
         if (context.getLevel() instanceof ServerLevel server) {
             Vec3 center = Vec3.atBottomCenterOf(context.getClickedPos().above());

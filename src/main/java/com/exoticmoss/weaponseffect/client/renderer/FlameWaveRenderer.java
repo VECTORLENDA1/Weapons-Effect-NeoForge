@@ -3,16 +3,16 @@ package com.exoticmoss.weaponseffect.client.renderer;
 import com.exoticmoss.weaponseffect.entity.custom.FlameWaveEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.exoticmoss.weaponseffect.util.render.SubmitNodeCollector;
-import com.exoticmoss.weaponseffect.util.render.StateEntityRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import com.exoticmoss.weaponseffect.util.render.EntityRenderState;
-import net.minecraft.client.renderer.RenderType;
-import com.exoticmoss.weaponseffect.util.render.RenderTypes;
-import com.exoticmoss.weaponseffect.util.render.CameraRenderState;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
-import com.exoticmoss.weaponseffect.util.render.ARGB;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -25,8 +25,8 @@ import org.joml.Vector3f;
 /// from the sword to where the player is aiming. White-hot at the sword, then yellow, orange and dark
 /// red at the end (blue soul fire at level V), and fire on the ground at level III and up.
 /// Everything is 3D geometry (no particles). All the sizes come from FlameWaveEntity (the same numbers as the damage).
-public class FlameWaveRenderer extends StateEntityRenderer<FlameWaveEntity, FlameWaveRenderer.State> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("weaponseffect", "textures/entity/flame_wave.png");
+public class FlameWaveRenderer extends EntityRenderer<FlameWaveEntity, FlameWaveRenderer.State> {
+    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("weaponseffect", "textures/entity/flame_wave.png");
 
     // ---------------------------------------------------------------- LIGHT / BRIGHTNESS
     /// How bright the flames are: 1.0 = full colors, 0.5 = half as bright, 0 = black.

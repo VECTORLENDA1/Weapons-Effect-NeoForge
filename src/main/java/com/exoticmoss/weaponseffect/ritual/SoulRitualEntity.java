@@ -23,15 +23,17 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -68,16 +70,16 @@ public class SoulRitualEntity extends Entity {
     public static final int[] FIRST_WAVE_MONSTERS = {4, 5, 6, 7};
     /// The monsters of the waves for each level (a random one each time).
     public static final List<List<EntityType<? extends Mob>>> MONSTERS = List.of(
-            List.of(EntityType.ZOMBIE, EntityType.SKELETON, EntityType.SPIDER),
-            List.of(EntityType.ZOMBIE, EntityType.HUSK, EntityType.STRAY, EntityType.SPIDER, EntityType.WITCH),
-            List.of(EntityType.WITHER_SKELETON, EntityType.BLAZE, EntityType.VINDICATOR, EntityType.PILLAGER, EntityType.BOGGED),
-            List.of(EntityType.WITHER_SKELETON, EntityType.BLAZE, EntityType.VINDICATOR, EntityType.PIGLIN_BRUTE, EntityType.EVOKER));
+            List.of(EntityTypes.ZOMBIE, EntityTypes.SKELETON, EntityTypes.SPIDER),
+            List.of(EntityTypes.ZOMBIE, EntityTypes.HUSK, EntityTypes.STRAY, EntityTypes.SPIDER, EntityTypes.WITCH),
+            List.of(EntityTypes.WITHER_SKELETON, EntityTypes.BLAZE, EntityTypes.VINDICATOR, EntityTypes.PILLAGER, EntityTypes.BOGGED),
+            List.of(EntityTypes.WITHER_SKELETON, EntityTypes.BLAZE, EntityTypes.VINDICATOR, EntityTypes.PIGLIN_BRUTE, EntityTypes.EVOKER));
     /// Extra monsters in the LAST wave for each level (the "bosses" of the ritual).
     public static final List<List<EntityType<? extends Mob>>> LAST_WAVE_BOSSES = List.of(
             List.of(),
-            List.of(EntityType.WITCH),
-            List.of(EntityType.RAVAGER),
-            List.of(EntityType.RAVAGER, EntityType.EVOKER));
+            List.of(EntityTypes.WITCH),
+            List.of(EntityTypes.RAVAGER),
+            List.of(EntityTypes.RAVAGER, EntityTypes.EVOKER));
     /// Times (ticks, 20 = 1 second): the dome opening, the pause before each wave, the weapon absorbing the souls at the end.
     public static final int OPENING_TICKS = 40;
     public static final int WAVE_DELAY_TICKS = 60;
@@ -136,7 +138,7 @@ public class SoulRitualEntity extends Entity {
     /// Tries to start a ritual on the Gravity Core at "core" with the weapon in the player's main hand.
     /// Tells the player why when it can't start.
     public static void tryStart(ServerPlayer player, BlockPos core, int tier) {
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.level();
         ItemStack weapon = player.getMainHandItem();
         int weaponLevel = WeaponLevels.level(weapon);
 
@@ -174,7 +176,7 @@ public class SoulRitualEntity extends Entity {
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         ritual.setPos(core.getX() + 0.5, core.getY(), core.getZ() + 0.5);
         ritual.players.add(player.getUUID());
-        ritual.bossBar = new ServerBossEvent(Component.translatable("weaponseffect.ritual.bar.opening"),
+        ritual.bossBar = new ServerBossEvent(UUID.randomUUID(), Component.translatable("weaponseffect.ritual.bar.opening"),
                 BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
         ritual.bossBar.addPlayer(player);
         level.addFreshEntity(ritual);
@@ -189,19 +191,19 @@ public class SoulRitualEntity extends Entity {
             "block.simpleores.gravity_core_pulsar", "block.simpleores.gravity_core_black_hole"};
 
     private static void fail(Player player, String message, Object... args) {
-        player.displayClientMessage(Component.translatable(message, args).withStyle(ChatFormatting.RED), true);
+        player.sendOverlayMessage(Component.translatable(message, args).withStyle(ChatFormatting.RED));
     }
 
     private static int countSoulCores(Player player) {
         int count = 0;
-        for (ItemStack stack : com.exoticmoss.weaponseffect.level.Abilities.inventory(player)) {
+        for (ItemStack stack : player.getInventory()) {
             if (stack.is(ModItems.SOUL_CORE.get())) count += stack.getCount();
         }
         return count;
     }
 
     private static void useSoulCores(Player player, int amount) {
-        for (ItemStack stack : com.exoticmoss.weaponseffect.level.Abilities.inventory(player)) {
+        for (ItemStack stack : player.getInventory()) {
             if (amount <= 0) return;
             if (stack.is(ModItems.SOUL_CORE.get())) {
                 int used = Math.min(amount, stack.getCount());
@@ -314,7 +316,7 @@ public class SoulRitualEntity extends Entity {
                 double distance = DOME_RADIUS * (0.5 + 0.4 * level.getRandom().nextDouble());
                 BlockPos pos = BlockPos.containing(this.getX() + Math.cos(angle) * distance, this.getY(), this.getZ() + Math.sin(angle) * distance);
                 if (!level.noCollision(type.getSpawnAABB(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5))) continue;
-                Mob mob = type.spawn(level, pos, MobSpawnType.EVENT);
+                Mob mob = type.spawn(level, pos, EntitySpawnReason.EVENT);
                 if (mob == null) continue;
                 mob.setPersistenceRequired();
                 // no burning in the sun, and they go straight for the player
@@ -507,11 +509,11 @@ public class SoulRitualEntity extends Entity {
 
     // The ritual is not saved with the world (see remove: the weapon is dropped if it is unloaded)
     @Override
-    protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input) {
+    protected void readAdditionalSaveData(ValueInput input) {
     }
 
     @Override
-    protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output) {
+    protected void addAdditionalSaveData(ValueOutput output) {
     }
 
     @Override
@@ -520,7 +522,7 @@ public class SoulRitualEntity extends Entity {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         return false;
     }
 }

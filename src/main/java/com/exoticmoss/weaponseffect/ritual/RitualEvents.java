@@ -40,7 +40,7 @@ public class RitualEvents {
     public static void onDeath(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         SoulRitualEntity ritual = SoulRitualEntity.of(player.getUUID());
-        if (ritual != null) ritual.failBecauseOwnerDied(player.serverLevel(), player);
+        if (ritual != null) ritual.failBecauseOwnerDied(player.level(), player);
     }
 
     /// The player who started a ritual left the game: the ritual stops and the weapon goes back as it was.

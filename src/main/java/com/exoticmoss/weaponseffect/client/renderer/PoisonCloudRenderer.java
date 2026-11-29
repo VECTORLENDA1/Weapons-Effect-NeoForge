@@ -2,18 +2,18 @@ package com.exoticmoss.weaponseffect.client.renderer;
 
 import com.exoticmoss.weaponseffect.entity.custom.PoisonCloudEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.exoticmoss.weaponseffect.util.render.SubmitNodeCollector;
-import com.exoticmoss.weaponseffect.util.render.StateEntityRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import com.exoticmoss.weaponseffect.util.render.EntityRenderState;
-import com.exoticmoss.weaponseffect.util.render.CameraRenderState;
-import com.exoticmoss.weaponseffect.util.render.ARGB;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 
 /// Draws the poison cloud in 3D: many green puffs of smoke (lumpy balls) that move slowly
 /// and fill the size of the cloud (the RADIUS and HEIGHT of its level in PoisonCloudEntity).
-public class PoisonCloudRenderer extends StateEntityRenderer<PoisonCloudEntity, PoisonCloudRenderer.State> {
+public class PoisonCloudRenderer extends EntityRenderer<PoisonCloudEntity, PoisonCloudRenderer.State> {
     /// How many puffs make the cloud. More = fuller cloud (but slower to draw).
     private static final int PUFFS = 16;
     /// Colors of the puffs (0xAARRGGBB): the light green outside and the darker inside.

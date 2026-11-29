@@ -3,26 +3,26 @@ package com.exoticmoss.weaponseffect.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.exoticmoss.weaponseffect.util.render.SubmitNodeCollector;
-import com.exoticmoss.weaponseffect.util.render.StateEntityRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import com.exoticmoss.weaponseffect.util.render.EntityRenderState;
-import net.minecraft.client.renderer.RenderType;
-import com.exoticmoss.weaponseffect.util.render.RenderTypes;
-import com.exoticmoss.weaponseffect.util.render.CameraRenderState;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import com.exoticmoss.weaponseffect.entity.BlackHoleEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
 
-public class BlackHoleRenderer extends StateEntityRenderer<BlackHoleEntity, BlackHoleRenderer.State> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("weaponseffect", "textures/entity/black_hole/black_hole.png");
+public class BlackHoleRenderer extends EntityRenderer<BlackHoleEntity, BlackHoleRenderer.State> {
+    private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath("weaponseffect", "textures/entity/black_hole/black_hole.png");
     private static final RenderType RENDER_TYPE = RenderTypes.entityCutout(TEXTURE);
     /// Accretion disk (the glowing ring), like the Black Hole tier of the Gravity Core: plain white texture, colors below
     private static final RenderType RING_TYPE = RenderTypes.entityTranslucentEmissive(
-            ResourceLocation.fromNamespaceAndPath("weaponseffect", "textures/entity/black_hole/ring.png"));
+            Identifier.fromNamespaceAndPath("weaponseffect", "textures/entity/black_hole/ring.png"));
     /// Ring colors (0xAARRGGBB): orange near the black hole, fading out to transparent at the edge
     private static final int RING_INNER_COLOR = 0xFFFFB04A;
     private static final int RING_OUTER_COLOR = 0x001B0B2E;

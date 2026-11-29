@@ -3,18 +3,18 @@ package com.exoticmoss.weaponseffect.client.renderer;
 import com.exoticmoss.weaponseffect.entity.custom.ThrownAxeEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.exoticmoss.weaponseffect.util.render.SubmitNodeCollector;
-import com.exoticmoss.weaponseffect.util.render.StateEntityRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import com.exoticmoss.weaponseffect.util.render.EntityRenderState;
-import com.exoticmoss.weaponseffect.util.render.ItemModelResolver;
-import com.exoticmoss.weaponseffect.util.render.ItemStackRenderState;
-import com.exoticmoss.weaponseffect.util.render.CameraRenderState;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.item.ItemModelResolver;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 
 /// Draws the thrown Gimli's Axe: the axe itself, spinning end over end like a boomerang.
-public class ThrownAxeRenderer extends StateEntityRenderer<ThrownAxeEntity, ThrownAxeRenderer.State> {
+public class ThrownAxeRenderer extends EntityRenderer<ThrownAxeEntity, ThrownAxeRenderer.State> {
     /// How fast the axe spins (degrees per tick) and its size.
     private static final float SPIN_SPEED = 45;
     private static final float SCALE = 1.3F;
@@ -28,7 +28,7 @@ public class ThrownAxeRenderer extends StateEntityRenderer<ThrownAxeEntity, Thro
 
     public ThrownAxeRenderer(EntityRendererProvider.Context context) {
         super(context);
-        this.itemModelResolver = itemModelResolver();
+        this.itemModelResolver = context.getItemModelResolver();
     }
 
     @Override

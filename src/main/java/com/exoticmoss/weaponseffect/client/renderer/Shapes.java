@@ -2,17 +2,17 @@ package com.exoticmoss.weaponseffect.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import net.minecraft.client.renderer.RenderType;
-import com.exoticmoss.weaponseffect.util.render.RenderTypes;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
 
 /// Small helpers to draw the 3D abilities (ice shards, poison cloud, hammer shockwave...).
 /// Everything uses a plain white texture, the colors come from each renderer.
 public final class Shapes {
-    private static final ResourceLocation WHITE = ResourceLocation.fromNamespaceAndPath("weaponseffect", "textures/entity/white.png");
+    private static final Identifier WHITE = Identifier.fromNamespaceAndPath("weaponseffect", "textures/entity/white.png");
     /// See-through and glowing (shaders make it shine).
     public static final RenderType GLOWING = RenderTypes.entityTranslucentEmissive(WHITE);
     /// See-through, without glow.

@@ -3,13 +3,13 @@ package com.exoticmoss.weaponseffect.client.renderer;
 import com.exoticmoss.weaponseffect.ritual.SoulRitualEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.exoticmoss.weaponseffect.util.render.SubmitNodeCollector;
-import com.exoticmoss.weaponseffect.util.render.StateEntityRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import com.exoticmoss.weaponseffect.util.render.EntityRenderState;
-import com.exoticmoss.weaponseffect.util.render.ItemModelResolver;
-import com.exoticmoss.weaponseffect.util.render.ItemStackRenderState;
-import com.exoticmoss.weaponseffect.util.render.CameraRenderState;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.item.ItemModelResolver;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -17,7 +17,7 @@ import net.minecraft.world.phys.AABB;
 
 /// Draws the Soul Ritual in 3D: the dome around the Gravity Core (seen from inside and outside),
 /// the weapon floating and turning above the core, and a glowing ball around the weapon at the end.
-public class SoulRitualRenderer extends StateEntityRenderer<SoulRitualEntity, SoulRitualRenderer.State> {
+public class SoulRitualRenderer extends EntityRenderer<SoulRitualEntity, SoulRitualRenderer.State> {
     /// Colors (0xAARRGGBB) of the dome and of the light around the weapon at the end.
     private static final int DOME_COLOR = 0x144890FF;
     private static final int FINISH_COLOR = 0x9070E0FF;
@@ -33,7 +33,7 @@ public class SoulRitualRenderer extends StateEntityRenderer<SoulRitualEntity, So
 
     public SoulRitualRenderer(EntityRendererProvider.Context context) {
         super(context);
-        this.itemModelResolver = itemModelResolver();
+        this.itemModelResolver = context.getItemModelResolver();
     }
 
     @Override

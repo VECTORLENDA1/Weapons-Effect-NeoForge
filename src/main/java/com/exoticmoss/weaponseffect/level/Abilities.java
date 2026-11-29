@@ -34,8 +34,8 @@ public final class Abilities {
     public static InteractionResult use(Level level, Player player, InteractionHand hand, int[] cooldowns, String cooldownMessage,
                                         Condition condition, String conditionMessage, Ability ability) {
         ItemStack weapon = player.getItemInHand(hand);
-        if (player.getCooldowns().isOnCooldown(weapon.getItem())) {
-            if (!level.isClientSide()) player.displayClientMessage(Component.translatable(cooldownMessage), true);
+        if (player.getCooldowns().isOnCooldown(weapon)) {
+            if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable(cooldownMessage));
             return InteractionResult.FAIL;
         }
         // Everything else happens on the server (it also sends the cooldown to the player's screen)
@@ -43,28 +43,12 @@ public final class Abilities {
 
         int weaponLevel = WeaponLevels.level(weapon);
         if (!condition.canUse(player, weaponLevel)) {
-            if (conditionMessage != null) player.displayClientMessage(Component.translatable(conditionMessage), true);
+            if (conditionMessage != null) player.sendOverlayMessage(Component.translatable(conditionMessage));
             return InteractionResult.FAIL;
         }
         int cooldown = WeaponLevels.pick(cooldowns, weaponLevel);
-        if (cooldown > 0) player.getCooldowns().addCooldown(weapon.getItem(), cooldown);
+        if (cooldown > 0) player.getCooldowns().addCooldown(weapon, cooldown);
         ability.run(serverLevel, player, weapon, weaponLevel);
         return InteractionResult.SUCCESS;
-    }
-
-    /// The result of the ability as Minecraft 1.21.1 wants it from Item.use.
-    /// Every stack of the player's inventory: main slots, armor and offhand.
-    public static java.util.List<ItemStack> inventory(Player player) {
-        java.util.List<ItemStack> all = new java.util.ArrayList<>(player.getInventory().items);
-        all.addAll(player.getInventory().armor);
-        all.addAll(player.getInventory().offhand);
-        return all;
-    }
-
-    public static net.minecraft.world.InteractionResultHolder<ItemStack> holder(InteractionResult result, ItemStack stack) {
-        if (result == InteractionResult.SUCCESS || result == InteractionResult.SUCCESS_NO_ITEM_USED) return net.minecraft.world.InteractionResultHolder.success(stack);
-        if (result == InteractionResult.CONSUME || result == InteractionResult.CONSUME_PARTIAL) return net.minecraft.world.InteractionResultHolder.consume(stack);
-        if (result == InteractionResult.FAIL) return net.minecraft.world.InteractionResultHolder.fail(stack);
-        return net.minecraft.world.InteractionResultHolder.pass(stack);
     }
 }

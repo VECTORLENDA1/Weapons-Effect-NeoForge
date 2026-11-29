@@ -23,49 +23,63 @@ import static com.exoticmoss.weaponseffect.WeaponsEffect.MODID;
 
 
 public class ModEntities {
-    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, MODID);
+    public static final DeferredRegister.Entities ENTITY_TYPES = DeferredRegister.createEntities(MODID);
 
     public static final DeferredHolder<EntityType<?>, EntityType<BlackHoleEntity>> BLACK_HOLE =
-            ENTITY_TYPES.register("black_hole", () -> EntityType.Builder.<BlackHoleEntity>of(BlackHoleEntity::new, MobCategory.MISC).sized(2.0F, 2.0F).build("black_hole"));
+            ENTITY_TYPES.registerEntityType("black_hole", BlackHoleEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(2.0F, 2.0F).noLootTable());
 
     public static final DeferredHolder<EntityType<?>, EntityType<LanceProjectileEntity>> LANCE =
-            ENTITY_TYPES.register("lance", () -> EntityType.Builder.<LanceProjectileEntity>of(LanceProjectileEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).build("lance"));
+            ENTITY_TYPES.registerEntityType("lance", LanceProjectileEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.5F, 0.5F).noLootTable().clientTrackingRange(4).updateInterval(20));
 
     public static final DeferredHolder<EntityType<?>, EntityType<WitherRainSkull>> WITHER_RAIN_SKULL =
-            ENTITY_TYPES.register("wither_rain_skull", () -> EntityType.Builder.<WitherRainSkull>of(WitherRainSkull::new, MobCategory.MISC).sized(0.3125F, 0.3125F).clientTrackingRange(4).updateInterval(1).build("wither_rain_skull"));
+            ENTITY_TYPES.registerEntityType("wither_rain_skull", WitherRainSkull::new, MobCategory.MISC,
+                    builder -> builder.sized(0.3125F, 0.3125F).noLootTable().clientTrackingRange(4).updateInterval(1));
 
     public static final DeferredHolder<EntityType<?>, EntityType<FlameWaveEntity>> FLAME_WAVE =
-            ENTITY_TYPES.register("flame_wave", () -> EntityType.Builder.<FlameWaveEntity>of(FlameWaveEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(20).build("flame_wave"));
+            ENTITY_TYPES.registerEntityType("flame_wave", FlameWaveEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.5F, 0.5F).noLootTable().clientTrackingRange(8).updateInterval(20));
 
     public static final DeferredHolder<EntityType<?>, EntityType<IceShardEntity>> ICE_SHARD =
-            ENTITY_TYPES.register("ice_shard", () -> EntityType.Builder.<IceShardEntity>of(IceShardEntity::new, MobCategory.MISC).sized(0.3F, 0.3F).clientTrackingRange(8).updateInterval(1).build("ice_shard"));
+            ENTITY_TYPES.registerEntityType("ice_shard", IceShardEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.3F, 0.3F).noLootTable().clientTrackingRange(8).updateInterval(1));
 
     public static final DeferredHolder<EntityType<?>, EntityType<PoisonCloudEntity>> POISON_CLOUD =
-            ENTITY_TYPES.register("poison_cloud", () -> EntityType.Builder.<PoisonCloudEntity>of(PoisonCloudEntity::new, MobCategory.MISC).sized(1.0F, 1.0F).clientTrackingRange(8).updateInterval(2).build("poison_cloud"));
+            ENTITY_TYPES.registerEntityType("poison_cloud", PoisonCloudEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(1.0F, 1.0F).noLootTable().clientTrackingRange(8).updateInterval(2));
 
     public static final DeferredHolder<EntityType<?>, EntityType<ShockwaveEntity>> SHOCKWAVE =
-            ENTITY_TYPES.register("shockwave", () -> EntityType.Builder.<ShockwaveEntity>of(ShockwaveEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(10).updateInterval(20).build("shockwave"));
+            ENTITY_TYPES.registerEntityType("shockwave", ShockwaveEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.5F, 0.5F).noLootTable().clientTrackingRange(10).updateInterval(20));
 
     public static final DeferredHolder<EntityType<?>, EntityType<IceLotusEntity>> ICE_LOTUS =
-            ENTITY_TYPES.register("ice_lotus", () -> EntityType.Builder.<IceLotusEntity>of(IceLotusEntity::new, MobCategory.MISC).sized(0.8F, 0.4F).clientTrackingRange(8).updateInterval(20).build("ice_lotus"));
+            ENTITY_TYPES.registerEntityType("ice_lotus", IceLotusEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.8F, 0.4F).noLootTable().clientTrackingRange(8).updateInterval(20));
 
     public static final DeferredHolder<EntityType<?>, EntityType<SoulRitualEntity>> SOUL_RITUAL =
-            ENTITY_TYPES.register("soul_ritual", () -> EntityType.Builder.<SoulRitualEntity>of(SoulRitualEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(10).updateInterval(2).build("soul_ritual"));
+            ENTITY_TYPES.registerEntityType("soul_ritual", SoulRitualEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.5F, 0.5F).noLootTable().clientTrackingRange(10).updateInterval(2));
 
     public static final DeferredHolder<EntityType<?>, EntityType<SoulEntity>> SOUL =
-            ENTITY_TYPES.register("soul", () -> EntityType.Builder.<SoulEntity>of(SoulEntity::new, MobCategory.MISC).sized(0.3F, 0.3F).clientTrackingRange(8).updateInterval(1).build("soul"));
+            ENTITY_TYPES.registerEntityType("soul", SoulEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.3F, 0.3F).noLootTable().clientTrackingRange(8).updateInterval(1));
 
     public static final DeferredHolder<EntityType<?>, EntityType<SmokeBombEntity>> SMOKE_BOMB =
-            ENTITY_TYPES.register("smoke_bomb", () -> EntityType.Builder.<SmokeBombEntity>of(SmokeBombEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(20).build("smoke_bomb"));
+            ENTITY_TYPES.registerEntityType("smoke_bomb", SmokeBombEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.5F, 0.5F).noLootTable().clientTrackingRange(8).updateInterval(20));
 
     public static final DeferredHolder<EntityType<?>, EntityType<DashEntity>> DASH =
-            ENTITY_TYPES.register("dash", () -> EntityType.Builder.<DashEntity>of(DashEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(1).build("dash"));
+            ENTITY_TYPES.registerEntityType("dash", DashEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.5F, 0.5F).noLootTable().clientTrackingRange(8).updateInterval(1));
 
     public static final DeferredHolder<EntityType<?>, EntityType<ThrownAxeEntity>> THROWN_AXE =
-            ENTITY_TYPES.register("thrown_axe", () -> EntityType.Builder.<ThrownAxeEntity>of(ThrownAxeEntity::new, MobCategory.MISC).sized(0.8F, 0.8F).clientTrackingRange(8).updateInterval(1).build("thrown_axe"));
+            ENTITY_TYPES.registerEntityType("thrown_axe", ThrownAxeEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.8F, 0.8F).noLootTable().clientTrackingRange(8).updateInterval(1));
 
     public static final DeferredHolder<EntityType<?>, EntityType<DarknessSlamEntity>> DARKNESS_SLAM =
-            ENTITY_TYPES.register("darkness_slam", () -> EntityType.Builder.<DarknessSlamEntity>of(DarknessSlamEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(1).build("darkness_slam"));
+            ENTITY_TYPES.registerEntityType("darkness_slam", DarknessSlamEntity::new, MobCategory.MISC,
+                    builder -> builder.sized(0.5F, 0.5F).noLootTable().clientTrackingRange(8).updateInterval(1));
 
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);

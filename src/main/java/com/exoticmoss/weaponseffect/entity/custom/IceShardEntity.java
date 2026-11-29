@@ -165,7 +165,7 @@ public class IceShardEntity extends Projectile {
         if (!(this.level() instanceof ServerLevel level)) return;
         Entity owner = this.getOwner();
         var source = owner instanceof Player player ? this.damageSources().playerAttack(player) : this.damageSources().freeze();
-        if (hitResult.getEntity().hurt(source, WeaponLevels.pick(DAMAGE, weaponLevel)) && hitResult.getEntity() instanceof LivingEntity mob) {
+        if (hitResult.getEntity().hurtServer(level, source, WeaponLevels.pick(DAMAGE, weaponLevel)) && hitResult.getEntity() instanceof LivingEntity mob) {
             freeze(mob);
         }
         shatter(level, hitResult.getLocation());
@@ -184,7 +184,7 @@ public class IceShardEntity extends Projectile {
 
     /// Freezes and slows a mob, and gives experience to the Ice Sword.
     private void freeze(LivingEntity mob) {
-        mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, WeaponLevels.pick(FREEZE_SECONDS, weaponLevel) * 20,
+        mob.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, WeaponLevels.pick(FREEZE_SECONDS, weaponLevel) * 20,
                 WeaponLevels.pick(SLOWNESS_AMPLIFIER, weaponLevel)), this.getOwner());
         Freeze.apply(mob, WeaponLevels.pick(FREEZE_SECONDS, weaponLevel));
         if (this.getOwner() instanceof LivingEntity owner) WeaponLevels.reward(owner, ModItems.ICE_SWORD.get(), mob);

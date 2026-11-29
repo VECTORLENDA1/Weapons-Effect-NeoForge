@@ -19,6 +19,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -70,7 +72,7 @@ public class SmokeBombEntity extends Entity {
 
         owner.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, WeaponLevels.pick(INVISIBILITY_SECONDS, weaponLevel) * 20, 0, false, false, true));
         int speed = WeaponLevels.pick(SPEED_SECONDS, weaponLevel);
-        if (speed > 0) owner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, speed * 20, 1));
+        if (speed > 0) owner.addEffect(new MobEffectInstance(MobEffects.SPEED, speed * 20, 1));
         level.playSound(null, owner.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.5F, 1.8F);
         level.playSound(null, owner.blockPosition(), SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 1.2F, 0.6F);
         smoke.affectMobs(level, true);
@@ -130,11 +132,11 @@ public class SmokeBombEntity extends Entity {
 
     // The smoke only lives for a moment: it is not saved with the world
     @Override
-    protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input) {
+    protected void readAdditionalSaveData(ValueInput input) {
     }
 
     @Override
-    protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output) {
+    protected void addAdditionalSaveData(ValueOutput output) {
     }
 
     @Override
@@ -143,7 +145,7 @@ public class SmokeBombEntity extends Entity {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         return false;
     }
 }

@@ -17,9 +17,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.Nullable;
 
 /// A shockwave: a dome of air that grows to its radius and fades (drawn in 3D by ShockwaveRenderer).
 /// Used by the explosions (Hammer, giant lance, ice lotus...). It can also do the damage itself
@@ -97,9 +99,9 @@ public class ShockwaveEntity extends Entity {
             // Every mob touching the sphere gets the full damage
             if (closestPoint(mob.getBoundingBox(), center).distanceTo(center) > radius) continue;
 
-            mob.hurt(source, blast.damage());
+            mob.hurtServer(level, source, blast.damage());
             if (blast.stunSeconds() > 0) {
-                mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, blast.stunSeconds() * 20, 10), blast.owner());
+                mob.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, blast.stunSeconds() * 20, 10), blast.owner());
             }
             if (blast.knockback() > 0 || blast.knockUp() > 0) {
                 Vec3 away = mob.position().subtract(center).multiply(1, 0, 1).normalize().scale(blast.knockback());
@@ -123,11 +125,11 @@ public class ShockwaveEntity extends Entity {
     }
 
     @Override
-    protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input) {
+    protected void readAdditionalSaveData(ValueInput input) {
     }
 
     @Override
-    protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output) {
+    protected void addAdditionalSaveData(ValueOutput output) {
     }
 
     @Override
@@ -136,7 +138,7 @@ public class ShockwaveEntity extends Entity {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         return false;
     }
 }

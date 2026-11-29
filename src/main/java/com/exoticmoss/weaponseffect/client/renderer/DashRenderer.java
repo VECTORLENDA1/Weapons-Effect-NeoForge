@@ -3,15 +3,15 @@ package com.exoticmoss.weaponseffect.client.renderer;
 import com.exoticmoss.weaponseffect.entity.custom.DashEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.exoticmoss.weaponseffect.util.render.SubmitNodeCollector;
-import com.exoticmoss.weaponseffect.util.render.StateEntityRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import com.exoticmoss.weaponseffect.util.render.EntityRenderState;
-import com.exoticmoss.weaponseffect.util.render.CameraRenderState;
-import com.exoticmoss.weaponseffect.util.render.ARGB;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.util.ARGB;
 
 /// Draws the Dash in 3D: a long green streak of wind behind the player, that fades when the dash ends.
-public class DashRenderer extends StateEntityRenderer<DashEntity, DashRenderer.State> {
+public class DashRenderer extends EntityRenderer<DashEntity, DashRenderer.State> {
     /// Color of the streak (0xAARRGGBB), its length behind the player and its thickness (blocks).
     private static final int TRAIL_COLOR = 0x7060FF90;
     private static final float TRAIL_LENGTH = 3.5F;

@@ -19,6 +19,8 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -139,7 +141,7 @@ public class PoisonCloudEntity extends Entity {
             int wither = WeaponLevels.pick(WITHER_SECONDS, weaponLevel);
             if (wither > 0) mob.addEffect(new MobEffectInstance(MobEffects.WITHER, wither * 20, 1), owner);
             int nausea = WeaponLevels.pick(NAUSEA_SECONDS, weaponLevel);
-            if (nausea > 0) mob.addEffect(new MobEffectInstance(MobEffects.CONFUSION, nausea * 20, 0), owner);
+            if (nausea > 0) mob.addEffect(new MobEffectInstance(MobEffects.NAUSEA, nausea * 20, 0), owner);
             if (owner != null) WeaponLevels.reward(owner, ModItems.POISON_SWORD.get(), mob);
         }
     }
@@ -151,11 +153,11 @@ public class PoisonCloudEntity extends Entity {
 
     // The cloud only lives for a moment: it is not saved with the world
     @Override
-    protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input) {
+    protected void readAdditionalSaveData(ValueInput input) {
     }
 
     @Override
-    protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output) {
+    protected void addAdditionalSaveData(ValueOutput output) {
     }
 
     @Override
@@ -164,7 +166,7 @@ public class PoisonCloudEntity extends Entity {
     }
 
     @Override
-    public boolean hurt(DamageSource source, float amount) {
+    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         return false;
     }
 }

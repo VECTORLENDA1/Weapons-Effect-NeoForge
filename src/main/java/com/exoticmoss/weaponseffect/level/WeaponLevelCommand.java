@@ -25,7 +25,7 @@ public class WeaponLevelCommand {
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("weaponlevel")
-                .requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                 .then(Commands.literal("set")
                         .then(Commands.argument("level", IntegerArgumentType.integer(1, WeaponLevels.COMMAND_MAX_LEVEL))
                                 .executes(c -> setLevel(c, IntegerArgumentType.getInteger(c, "level")))))

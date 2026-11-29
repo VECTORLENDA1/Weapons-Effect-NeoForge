@@ -182,7 +182,7 @@ public class LanceProjectileEntity extends AbstractArrow {
         if (loyalty > 0 && (this.dealtDamage || this.isNoPhysics()) && owner != null) {
             if (!this.isAcceptibleReturnOwner()) {
                 if (this.level() instanceof ServerLevel serverLevel && this.pickup == Pickup.ALLOWED) {
-                    this.spawnAtLocation(serverLevel, this.getPickupItem(), 0.1F);
+                    this.spawnAtLocation(this.getPickupItem(), 0.1F);
                 }
 
                 this.discard();
@@ -225,11 +225,6 @@ public class LanceProjectileEntity extends AbstractArrow {
         return this.dealtDamage ? null : super.findHitEntity(pStartVec, pEndVec);
     }
 
-    @Override
-    protected Collection<EntityHitResult> findHitEntities(Vec3 pStartVec, Vec3 pEndVec) {
-        EntityHitResult hit = this.findHitEntity(pStartVec, pEndVec);
-        return hit != null ? List.of(hit) : List.of();
-    }
 
     // The falling lances never hit the player who threw the lance
     @Override
@@ -261,13 +256,13 @@ public class LanceProjectileEntity extends AbstractArrow {
         }
 
         this.dealtDamage = true;
-        if (entity.hurtOrSimulate(damagesource, damage)) {
-            if (entity.is(EntityType.ENDERMAN)) {
+        if (entity.hurt(damagesource, damage)) {
+            if (entity.getType() == EntityType.ENDERMAN) {
                 return;
             }
 
             if (this.level() instanceof ServerLevel serverlevel) {
-                EnchantmentHelper.doPostAttackEffectsWithItemSourceOnBreak(serverlevel, entity, damagesource, this.getWeaponItem(), weapon -> this.kill(serverlevel));
+                EnchantmentHelper.doPostAttackEffectsWithItemSource(serverlevel, entity, damagesource, this.getWeaponItem());
             }
 
             if (entity instanceof LivingEntity livingentity) {
@@ -279,7 +274,7 @@ public class LanceProjectileEntity extends AbstractArrow {
             }
         }
 
-        this.deflect(ProjectileDeflection.REVERSE, entity, this.owner, false);
+        this.deflect(ProjectileDeflection.REVERSE, entity, this.getOwner(), false);
         this.setDeltaMovement(this.getDeltaMovement().multiply(0.02, 0.2, 0.02));
         this.playSound(SoundEvents.TRIDENT_HIT, 1.0F, 1.0F);
     }
@@ -295,7 +290,7 @@ public class LanceProjectileEntity extends AbstractArrow {
                 null,
                 vec3,
                 pLevel.getBlockState(pHitResult.getBlockPos()),
-                item -> this.kill(pLevel)
+                item -> this.kill()
         );
     }
 
@@ -327,14 +322,14 @@ public class LanceProjectileEntity extends AbstractArrow {
     }
 
     @Override
-    protected void readAdditionalSaveData(ValueInput pInput) {
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag pInput) {
         super.readAdditionalSaveData(pInput);
-        this.dealtDamage = pInput.getBooleanOr("DealtDamage", false);
+        this.dealtDamage = pInput.getBoolean("DealtDamage");
         this.entityData.set(ID_LOYALTY, this.getLoyaltyFromItem(this.getPickupItemStackOrigin()));
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput pOutput) {
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag pOutput) {
         super.addAdditionalSaveData(pOutput);
         pOutput.putBoolean("DealtDamage", this.dealtDamage);
     }

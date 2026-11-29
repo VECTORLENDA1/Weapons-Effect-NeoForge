@@ -132,7 +132,7 @@ public class EventEffectItems {
                 player.addEffect(new MobEffectInstance(effect, MobEffectInstance.INFINITE_DURATION, amplifier, false, false, true));
                 player.getPersistentData().putBoolean(tag, true);
             }
-        } else if (player.getPersistentData().getBooleanOr(tag, false)) {
+        } else if (player.getPersistentData().getBoolean(tag)) {
             player.removeEffect(effect);
             player.getPersistentData().remove(tag);
         }

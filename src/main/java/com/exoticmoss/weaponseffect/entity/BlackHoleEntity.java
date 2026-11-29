@@ -13,7 +13,7 @@ import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
+import net.minecraft.world.entity.boss.EnderDragonPart;
 import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
 import net.minecraft.world.entity.player.Player;
 import com.exoticmoss.weaponseffect.item.ModItems;
@@ -284,7 +284,7 @@ public class BlackHoleEntity extends Entity {
 
         // Like the /kill command: also works on players in creative
         living.invulnerableTime = 0;
-        living.kill(level);
+        living.kill();
         // Something stopped the death (e.g. armor that makes you immortal): force it
         if (living.isAlive()) {
             living.setHealth(0.0F);

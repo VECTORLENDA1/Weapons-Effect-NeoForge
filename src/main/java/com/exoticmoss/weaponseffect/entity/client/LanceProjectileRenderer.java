@@ -57,8 +57,8 @@ public class LanceProjectileRenderer extends StateEntityRenderer<LanceProjectile
     @Override
     public void extractRenderState(LanceProjectileEntity entity, State state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
-        state.yRot = entity.getYRot(partialTicks);
-        state.xRot = entity.getXRot(partialTicks);
+        state.yRot = net.minecraft.util.Mth.lerp(partialTicks, entity.yRotO, entity.getYRot());
+        state.xRot = net.minecraft.util.Mth.lerp(partialTicks, entity.xRotO, entity.getXRot());
         state.isFoil = entity.isFoil();
         state.scale = entity.isGiant() ? entity.giantScale() : 1;
     }

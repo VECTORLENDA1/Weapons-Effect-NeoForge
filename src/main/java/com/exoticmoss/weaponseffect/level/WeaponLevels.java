@@ -106,7 +106,7 @@ public final class WeaponLevels {
     public static ItemStack find(LivingEntity entity, Item weapon) {
         ItemStack stack = held(entity, weapon);
         if (stack.isEmpty() && entity instanceof Player player) {
-            for (ItemStack slot : player.getInventory()) {
+            for (ItemStack slot : Abilities.inventory(player)) {
                 if (slot.is(weapon)) return slot;
             }
         }

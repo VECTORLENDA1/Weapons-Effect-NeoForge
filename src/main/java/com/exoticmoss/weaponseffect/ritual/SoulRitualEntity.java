@@ -174,7 +174,7 @@ public class SoulRitualEntity extends Entity {
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         ritual.setPos(core.getX() + 0.5, core.getY(), core.getZ() + 0.5);
         ritual.players.add(player.getUUID());
-        ritual.bossBar = new ServerBossEvent(UUID.randomUUID(), Component.translatable("weaponseffect.ritual.bar.opening"),
+        ritual.bossBar = new ServerBossEvent(Component.translatable("weaponseffect.ritual.bar.opening"),
                 BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
         ritual.bossBar.addPlayer(player);
         level.addFreshEntity(ritual);
@@ -194,14 +194,14 @@ public class SoulRitualEntity extends Entity {
 
     private static int countSoulCores(Player player) {
         int count = 0;
-        for (ItemStack stack : player.getInventory()) {
+        for (ItemStack stack : com.exoticmoss.weaponseffect.level.Abilities.inventory(player)) {
             if (stack.is(ModItems.SOUL_CORE.get())) count += stack.getCount();
         }
         return count;
     }
 
     private static void useSoulCores(Player player, int amount) {
-        for (ItemStack stack : player.getInventory()) {
+        for (ItemStack stack : com.exoticmoss.weaponseffect.level.Abilities.inventory(player)) {
             if (amount <= 0) return;
             if (stack.is(ModItems.SOUL_CORE.get())) {
                 int used = Math.min(amount, stack.getCount());

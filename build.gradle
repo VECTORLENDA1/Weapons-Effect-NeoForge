@@ -87,6 +87,9 @@ neoForge {
 
         // applies to all the run configs above
         configureEach {
+            // 26.2 runs in its own folder, so the 1.21.1 test mods in run/mods are not loaded here
+            gameDirectory = project.file('run-26.2')
+
             // Recommended logging data for a userdev environment
             // The markers can be added/remove as needed separated by commas.
             // "SCAN": For mods scan.

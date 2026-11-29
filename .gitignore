@@ -22,6 +22,7 @@ eclipse
 run
 runs
 run-data
+run-26.2
 
 repo
 # local mod jars for runClient (e.g. Simple Ores)

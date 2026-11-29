@@ -56,7 +56,7 @@ public class HammerItem extends net.minecraft.world.item.SwordItem implements Ab
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         WeaponLevels.rewardNormalHit(stack, attacker);
-        target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, HIT_SLOWNESS_SECONDS * 20, HIT_SLOWNESS_AMPLIFIER), attacker);
+        target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, HIT_SLOWNESS_SECONDS * 20, HIT_SLOWNESS_AMPLIFIER), attacker);
         return super.hurtEnemy(stack, target, attacker);
     }
 
@@ -79,7 +79,7 @@ public class HammerItem extends net.minecraft.world.item.SwordItem implements Ab
         if (player == null) return InteractionResult.PASS;
 
         if (player.getCooldowns().isOnCooldown(stack.getItem())) {
-            if (!context.getLevel().isClientSide()) player.sendOverlayMessage(Component.translatable("item.hammer.cooldown"));
+            if (!context.getLevel().isClientSide()) player.displayClientMessage(Component.translatable("item.hammer.cooldown"), true);
             return InteractionResult.FAIL;
         }
         int level = WeaponLevels.level(stack);

@@ -38,7 +38,7 @@ public class IceSwordItem extends net.minecraft.world.item.SwordItem implements 
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         WeaponLevels.rewardNormalHit(stack, attacker);
         if (!target.level().isClientSide()) {
-            target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, HIT_FREEZE_SECONDS * 20, HIT_SLOWNESS_AMPLIFIER), attacker);
+            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, HIT_FREEZE_SECONDS * 20, HIT_SLOWNESS_AMPLIFIER), attacker);
             Freeze.apply(target, HIT_FREEZE_SECONDS);
         }
         return super.hurtEnemy(stack, target, attacker);

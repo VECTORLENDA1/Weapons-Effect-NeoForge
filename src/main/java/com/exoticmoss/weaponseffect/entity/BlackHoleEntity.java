@@ -256,7 +256,7 @@ public class BlackHoleEntity extends Entity {
         for (LivingEntity mob : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(range))) {
             if (mob == owner || mob.distanceTo(this) > range) continue;
             if (mob instanceof Player player && player.getMainHandItem().is(ModItems.WINGS_OF_DOOM.get())) continue;
-            mob.hurtServer(level, source, COLLAPSE_DAMAGE);
+            mob.hurt(source, COLLAPSE_DAMAGE);
             if (owner instanceof LivingEntity livingOwner) WeaponLevels.reward(livingOwner, ModItems.WINGS_OF_DOOM.get(), mob);
         }
         ShockwaveEntity.spawn(level, this.position(), (float) range, 0x50E0D8FF);
@@ -310,7 +310,7 @@ public class BlackHoleEntity extends Entity {
 
     // Nothing can hurt a black hole
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 

@@ -30,7 +30,7 @@ public class GimlisAxeItem extends net.minecraft.world.item.SwordItem implements
     @Override
     public boolean hurtEnemy(ItemStack pStack, LivingEntity pTarget, LivingEntity pAttacker) {
         WeaponLevels.rewardNormalHit(pStack, pAttacker);
-        pTarget.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 10, 100), pAttacker);
+        pTarget.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 10, 100), pAttacker);
         return super.hurtEnemy(pStack, pTarget, pAttacker);
     }
 

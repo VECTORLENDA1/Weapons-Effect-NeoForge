@@ -31,7 +31,7 @@ public class DarknessMaceItem extends net.minecraft.world.item.SwordItem impleme
     public boolean hurtEnemy(ItemStack pStack, LivingEntity pTarget, LivingEntity pAttacker) {
         WeaponLevels.rewardNormalHit(pStack, pAttacker);
         pTarget.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 200, 20), pAttacker);
-        pTarget.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 200, 2), pAttacker);
+        pTarget.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 200, 2), pAttacker);
         return super.hurtEnemy(pStack, pTarget, pAttacker);
     }
 

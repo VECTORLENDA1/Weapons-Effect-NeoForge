@@ -158,8 +158,8 @@ public final class WeaponLevels {
         set(stack, level, newXp);
 
         if (newXp >= needed && owner instanceof Player player) {
-            player.sendOverlayMessage(Component.translatable("weaponseffect.level.ready", stack.getHoverName(), level + 1)
-                    .withStyle(ChatFormatting.LIGHT_PURPLE));
+            player.displayClientMessage(Component.translatable("weaponseffect.level.ready", stack.getHoverName(), level + 1)
+                    .withStyle(ChatFormatting.LIGHT_PURPLE), true);
             owner.level().playSound(null, owner.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8F, 0.6F);
         }
     }

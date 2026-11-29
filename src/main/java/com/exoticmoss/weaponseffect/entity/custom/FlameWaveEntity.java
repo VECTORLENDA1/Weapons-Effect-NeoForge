@@ -198,7 +198,7 @@ public class FlameWaveEntity extends Entity {
 
             hit.add(target);
             target.setRemainingFireTicks(WeaponLevels.pick(FIRE_SECONDS, weaponLevel) * 20);
-            target.hurtServer(level, damageSource(owner), WeaponLevels.pick(DAMAGE, weaponLevel));
+            target.hurt(damageSource(owner), WeaponLevels.pick(DAMAGE, weaponLevel));
             WeaponLevels.reward(owner, ModItems.FIRE_SWORD.get(), target);
         }
     }
@@ -214,7 +214,7 @@ public class FlameWaveEntity extends Entity {
             for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, new AABB(fire, fire).inflate(0.8, 1.5, 0.8))) {
                 if (target == owner || target.fireImmune()) continue;
                 target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), 60));
-                target.hurtServer(level, damageSource(owner), damage);
+                target.hurt(damageSource(owner), damage);
                 WeaponLevels.reward(owner, ModItems.FIRE_SWORD.get(), target);
             }
         }
@@ -258,7 +258,7 @@ public class FlameWaveEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 }

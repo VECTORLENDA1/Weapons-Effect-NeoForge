@@ -123,7 +123,7 @@ public class DashEntity extends Entity {
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, owner.getBoundingBox().inflate(HIT_WIDTH),
                 target -> target != owner && !hit.contains(target))) {
             hit.add(target);
-            target.hurtServer(level, source, WeaponLevels.pick(DAMAGE, weaponLevel));
+            target.hurt(source, WeaponLevels.pick(DAMAGE, weaponLevel));
             if (poison > 0) {
                 target.addEffect(new MobEffectInstance(MobEffects.POISON, poison * 20, WeaponLevels.pick(POISON_AMPLIFIER, weaponLevel)), owner);
             }
@@ -162,7 +162,7 @@ public class DashEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 }

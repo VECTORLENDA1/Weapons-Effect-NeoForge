@@ -2,7 +2,6 @@ package com.exoticmoss.weaponseffect.item;
 
 import com.exoticmoss.weaponseffect.util.ModTags;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.item.ToolMaterial;
 
 /// Materials of the weapons (durability, extra damage and enchantability).
 /// Each weapon is repaired with itself: the "repair" tag of each material

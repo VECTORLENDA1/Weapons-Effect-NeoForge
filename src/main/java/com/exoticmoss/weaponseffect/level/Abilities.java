@@ -35,7 +35,7 @@ public final class Abilities {
                                         Condition condition, String conditionMessage, Ability ability) {
         ItemStack weapon = player.getItemInHand(hand);
         if (player.getCooldowns().isOnCooldown(weapon.getItem())) {
-            if (!level.isClientSide()) player.sendOverlayMessage(Component.translatable(cooldownMessage));
+            if (!level.isClientSide()) player.displayClientMessage(Component.translatable(cooldownMessage), true);
             return InteractionResult.FAIL;
         }
         // Everything else happens on the server (it also sends the cooldown to the player's screen)
@@ -43,7 +43,7 @@ public final class Abilities {
 
         int weaponLevel = WeaponLevels.level(weapon);
         if (!condition.canUse(player, weaponLevel)) {
-            if (conditionMessage != null) player.sendOverlayMessage(Component.translatable(conditionMessage));
+            if (conditionMessage != null) player.displayClientMessage(Component.translatable(conditionMessage), true);
             return InteractionResult.FAIL;
         }
         int cooldown = WeaponLevels.pick(cooldowns, weaponLevel);

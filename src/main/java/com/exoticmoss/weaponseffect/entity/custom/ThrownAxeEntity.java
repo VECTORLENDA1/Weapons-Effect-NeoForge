@@ -130,8 +130,8 @@ public class ThrownAxeEntity extends Entity {
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.4),
                 target -> target != owner && !hit.contains(target))) {
             hit.add(target);
-            if (target.hurtServer(level, source, WeaponLevels.pick(DAMAGE, weaponLevel))) {
-                target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, WeaponLevels.pick(SLOWNESS_SECONDS, weaponLevel) * 20, 2), owner);
+            if (target.hurt(source, WeaponLevels.pick(DAMAGE, weaponLevel))) {
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, WeaponLevels.pick(SLOWNESS_SECONDS, weaponLevel) * 20, 2), owner);
                 level.playSound(null, target.blockPosition(), SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 1.0F, 0.8F);
                 WeaponLevels.reward(owner, ModItems.GIMLIS_AXE.get(), target);
             }
@@ -158,7 +158,7 @@ public class ThrownAxeEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 }

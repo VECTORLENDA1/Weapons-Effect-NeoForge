@@ -96,6 +96,9 @@ neoForge {
 
         // applies to all the run configs above
         configureEach {
+            // 26.2 runs in its own folder, so the 1.21.1 test mods in run/mods are not loaded here
+            gameDirectory = project.file('run-26.2')
+
             // Recommended logging data for a userdev environment
             // The markers can be added/remove as needed separated by commas.
             // "SCAN": For mods scan.
@@ -143,14 +146,12 @@ dependencies {
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
     localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
 
-    // To test in runClient, put the Simple Ores jar (1.21.1) in the "libs" folder.
+    // Simple Ores is REQUIRED (the weapons are crafted in its Gravity Core).
+    // To test in runClient, put the Simple Ores jar (26.2) in the "libs" folder.
     // Jars in "libs" are loaded too, except the ones made for the other Minecraft version
-    localRuntime fileTree(dir: 'libs', include: '*.jar', exclude: '*26.*')
+    localRuntime fileTree(dir: 'libs', include: '*.jar', exclude: '*1.21*')
     // Simple Ores is taken from the Simple Ores project next to this one (run "build" there once for this version)
     localRuntime fileTree(dir: '../Simple_Ores_NeoForge/build/libs', include: "simpleores-*-${minecraft_version}.jar")
-
-
-
 
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar

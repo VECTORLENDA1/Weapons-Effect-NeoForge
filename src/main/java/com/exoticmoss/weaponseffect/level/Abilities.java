@@ -53,6 +53,14 @@ public final class Abilities {
     }
 
     /// The result of the ability as Minecraft 1.21.1 wants it from Item.use.
+    /// Every stack of the player's inventory: main slots, armor and offhand.
+    public static java.util.List<ItemStack> inventory(Player player) {
+        java.util.List<ItemStack> all = new java.util.ArrayList<>(player.getInventory().items);
+        all.addAll(player.getInventory().armor);
+        all.addAll(player.getInventory().offhand);
+        return all;
+    }
+
     public static net.minecraft.world.InteractionResultHolder<ItemStack> holder(InteractionResult result, ItemStack stack) {
         if (result == InteractionResult.SUCCESS || result == InteractionResult.SUCCESS_NO_ITEM_USED) return net.minecraft.world.InteractionResultHolder.success(stack);
         if (result == InteractionResult.CONSUME || result == InteractionResult.CONSUME_PARTIAL) return net.minecraft.world.InteractionResultHolder.consume(stack);

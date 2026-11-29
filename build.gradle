@@ -143,6 +143,10 @@ dependencies {
     compileOnly("mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}")
     localRuntime("mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}")
 
+    // To test in runClient, put the Simple Ores jar (1.21.1) in the "libs" folder.
+    // Only the jars made for this Minecraft version are loaded (e.g. simpleores-3.0.0-1.21.1.jar), so 26.2 jars can stay in the same folder
+    localRuntime fileTree(dir: 'libs', include: "*-${minecraft_version}*.jar")
+
 
 
 

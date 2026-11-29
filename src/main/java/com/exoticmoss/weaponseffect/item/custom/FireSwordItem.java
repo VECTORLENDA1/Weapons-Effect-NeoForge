@@ -18,23 +18,22 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Random;
 import java.util.function.Consumer;
 
-public class FireSwordItem extends Item implements AbilityWeapon {
+public class FireSwordItem extends net.minecraft.world.item.SwordItem implements AbilityWeapon {
     /// Time between two uses of the ability for each level { I, II, III, IV, V } (ticks, 20 = 1 second).
     public static final int[] COOLDOWN_TICKS = {40, 35, 30, 25, 0};
 
-    public FireSwordItem(Properties pProperties) {
-        super(pProperties);
+    public FireSwordItem(net.minecraft.world.item.Tier tier, Properties pProperties) {
+        super(tier, pProperties);
     }
 
     @Override
-    public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+    public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         WeaponLevels.rewardNormalHit(stack, attacker);
         if (!target.fireImmune()) {
             target.setRemainingFireTicks(15 * 20);
@@ -42,26 +41,30 @@ public class FireSwordItem extends Item implements AbilityWeapon {
 
             spawnParticles(target.level(), target.position(), 20, target.getBbWidth() * 2.5, target.getBbHeight());
         }
-        super.hurtEnemy(stack, target, attacker);
+        return super.hurtEnemy(stack, target, attacker);
     }
 
     @Override
-    public void appendHoverText(ItemStack pStack, TooltipContext pContext, TooltipDisplay pDisplay, Consumer<Component> pTooltip, TooltipFlag pTooltipFlag) {
-        pTooltip.accept(Component.translatable("fire.sword.tooltip").withStyle(ChatFormatting.WHITE));
-        pTooltip.accept(Component.translatable("fire.line.2"));
-        pTooltip.accept(Component.translatable("fire.immunities").withStyle(ChatFormatting.WHITE));
-        pTooltip.accept(Component.translatable("fire.immunities.tooltip").withStyle(ChatFormatting.RED));
-        pTooltip.accept(Component.translatable("fire.line.3"));
-        pTooltip.accept(Component.translatable("fire.ability").withStyle(ChatFormatting.WHITE));
-        pTooltip.accept(Component.translatable("fire.ability.name").withStyle(ChatFormatting.RED));
-        pTooltip.accept(Component.translatable("fire.line.4"));
-        pTooltip.accept(Component.translatable("fire.ability.description").withStyle(ChatFormatting.WHITE));
-        super.appendHoverText(pStack, pContext, pDisplay, pTooltip, pTooltipFlag);
+    public void appendHoverText(ItemStack pStack, TooltipContext pContext, java.util.List<Component> pTooltip, TooltipFlag pTooltipFlag) {
+        pTooltip.add(Component.translatable("fire.sword.tooltip").withStyle(ChatFormatting.WHITE));
+        pTooltip.add(Component.translatable("fire.line.2"));
+        pTooltip.add(Component.translatable("fire.immunities").withStyle(ChatFormatting.WHITE));
+        pTooltip.add(Component.translatable("fire.immunities.tooltip").withStyle(ChatFormatting.RED));
+        pTooltip.add(Component.translatable("fire.line.3"));
+        pTooltip.add(Component.translatable("fire.ability").withStyle(ChatFormatting.WHITE));
+        pTooltip.add(Component.translatable("fire.ability.name").withStyle(ChatFormatting.RED));
+        pTooltip.add(Component.translatable("fire.line.4"));
+        pTooltip.add(Component.translatable("fire.ability.description").withStyle(ChatFormatting.WHITE));
+        super.appendHoverText(pStack, pContext, pTooltip, pTooltipFlag);
     }
 
     // Right-click: the ability (a wave of flames, see FlameWaveEntity)
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        return com.exoticmoss.weaponseffect.level.Abilities.holder(useAbility(level, player, hand), player.getItemInHand(hand));
+    }
+
+    private InteractionResult useAbility(Level level, Player player, InteractionHand hand) {
         return Abilities.use(level, player, hand, COOLDOWN_TICKS, "item.fire.sword.cooldown",
                 (server, user, weapon, weaponLevel) -> FlameWaveEntity.launch(server, user, weaponLevel));
     }

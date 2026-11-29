@@ -26,6 +26,15 @@ import com.exoticmoss.weaponseffect.entity.client.LanceProjectileRenderer;
 // Client only: how the mod's entities are drawn
 @EventBusSubscriber(modid = WeaponsEffect.MODID, value = Dist.CLIENT)
 public class ClientModEvents {
+    // The lance shows the "throwing" model while it is being charged
+    @SubscribeEvent
+    public static void onClientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(() -> net.minecraft.client.renderer.item.ItemProperties.register(
+                com.exoticmoss.weaponseffect.item.ModItems.LANCE.get(),
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(WeaponsEffect.MODID, "throwing"),
+                (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F));
+    }
+
     @SubscribeEvent
     public static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(LanceProjectileModel.LAYER_LOCATION, LanceProjectileModel::createBodyLayer);

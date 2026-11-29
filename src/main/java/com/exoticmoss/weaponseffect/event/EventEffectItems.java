@@ -33,17 +33,17 @@ public class EventEffectItems {
             MobEffects.FIRE_RESISTANCE, List.of(
                     Map.entry(FireSwordItem.class, 0),
                     Map.entry(WingsOfDoomItem.class, 0)),
-            MobEffects.STRENGTH, List.of(
+            MobEffects.DAMAGE_BOOST, List.of(
                     Map.entry(WingsOfDoomItem.class, 4),
                     Map.entry(GimlisAxeItem.class, 1),
                     Map.entry(DarknessMaceItem.class, 2),
                     Map.entry(HammerItem.class, 7),
                     Map.entry(LanceItem.class, 1)),
-            MobEffects.SPEED, List.of(
+            MobEffects.MOVEMENT_SPEED, List.of(
                     Map.entry(WingsOfDoomItem.class, 2),
                     Map.entry(LanceItem.class, 1),
                     Map.entry(SwiftnessDaggerItem.class, 5)),
-            MobEffects.RESISTANCE, List.of(
+            MobEffects.DAMAGE_RESISTANCE, List.of(
                     Map.entry(WingsOfDoomItem.class, 3),
                     Map.entry(GimlisAxeItem.class, 2),
                     Map.entry(DarknessMaceItem.class, 2),
@@ -61,7 +61,7 @@ public class EventEffectItems {
             MobEffects.BLINDNESS, List.of(BlindnessDaggerItem.class, WingsOfDoomItem.class),
             MobEffects.DARKNESS, List.of(DarknessMaceItem.class, WingsOfDoomItem.class),
             MobEffects.POISON, List.of(PoisonSwordItem.class, WingsOfDoomItem.class),
-            MobEffects.SLOWNESS, List.of(LanceItem.class, WingsOfDoomItem.class, SwiftnessDaggerItem.class, IceSwordItem.class),
+            MobEffects.MOVEMENT_SLOWDOWN, List.of(LanceItem.class, WingsOfDoomItem.class, SwiftnessDaggerItem.class, IceSwordItem.class),
             MobEffects.WEAKNESS, List.of(WingsOfDoomItem.class),
             MobEffects.WITHER, List.of(WitherSwordItem.class, WingsOfDoomItem.class)
     );
@@ -132,7 +132,7 @@ public class EventEffectItems {
                 player.addEffect(new MobEffectInstance(effect, MobEffectInstance.INFINITE_DURATION, amplifier, false, false, true));
                 player.getPersistentData().putBoolean(tag, true);
             }
-        } else if (player.getPersistentData().getBooleanOr(tag, false)) {
+        } else if (player.getPersistentData().getBoolean(tag)) {
             player.removeEffect(effect);
             player.getPersistentData().remove(tag);
         }

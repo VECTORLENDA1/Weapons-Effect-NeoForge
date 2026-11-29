@@ -20,8 +20,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
@@ -125,7 +123,7 @@ public class DashEntity extends Entity {
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, owner.getBoundingBox().inflate(HIT_WIDTH),
                 target -> target != owner && !hit.contains(target))) {
             hit.add(target);
-            target.hurtServer(level, source, WeaponLevels.pick(DAMAGE, weaponLevel));
+            target.hurt(source, WeaponLevels.pick(DAMAGE, weaponLevel));
             if (poison > 0) {
                 target.addEffect(new MobEffectInstance(MobEffects.POISON, poison * 20, WeaponLevels.pick(POISON_AMPLIFIER, weaponLevel)), owner);
             }
@@ -151,11 +149,11 @@ public class DashEntity extends Entity {
 
     // The dash only lives for a moment: it is not saved with the world
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {
+    protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input) {
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
+    protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output) {
     }
 
     @Override
@@ -164,7 +162,7 @@ public class DashEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 }

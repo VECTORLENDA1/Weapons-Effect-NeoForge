@@ -19,8 +19,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -132,8 +130,8 @@ public class ThrownAxeEntity extends Entity {
         for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(0.4),
                 target -> target != owner && !hit.contains(target))) {
             hit.add(target);
-            if (target.hurtServer(level, source, WeaponLevels.pick(DAMAGE, weaponLevel))) {
-                target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, WeaponLevels.pick(SLOWNESS_SECONDS, weaponLevel) * 20, 2), owner);
+            if (target.hurt(source, WeaponLevels.pick(DAMAGE, weaponLevel))) {
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, WeaponLevels.pick(SLOWNESS_SECONDS, weaponLevel) * 20, 2), owner);
                 level.playSound(null, target.blockPosition(), SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 1.0F, 0.8F);
                 WeaponLevels.reward(owner, ModItems.GIMLIS_AXE.get(), target);
             }
@@ -147,11 +145,11 @@ public class ThrownAxeEntity extends Entity {
 
     // The axe only lives for a moment: it is not saved with the world
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {
+    protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input) {
     }
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {
+    protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output) {
     }
 
     @Override
@@ -160,7 +158,7 @@ public class ThrownAxeEntity extends Entity {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 }

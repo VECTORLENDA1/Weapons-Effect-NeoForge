@@ -2,17 +2,17 @@ package com.exoticmoss.weaponseffect.client.renderer;
 
 import com.exoticmoss.weaponseffect.entity.custom.DarknessSlamEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.EntityRenderer;
+import com.exoticmoss.weaponseffect.util.render.SubmitNodeCollector;
+import com.exoticmoss.weaponseffect.util.render.StateEntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.util.ARGB;
+import com.exoticmoss.weaponseffect.util.render.EntityRenderState;
+import com.exoticmoss.weaponseffect.util.render.CameraRenderState;
+import com.exoticmoss.weaponseffect.util.render.ARGB;
 import net.minecraft.world.phys.AABB;
 
 /// Draws the darkness zone of the Darkness Mace in 3D: a black pool on the ground with a purple edge,
 /// and a low dark mist above it, both moving slowly. Nothing is drawn while the player is in the air.
-public class DarknessSlamRenderer extends EntityRenderer<DarknessSlamEntity, DarknessSlamRenderer.State> {
+public class DarknessSlamRenderer extends StateEntityRenderer<DarknessSlamEntity, DarknessSlamRenderer.State> {
     /// Colors (0xAARRGGBB): the middle of the pool, its edge, and the mist.
     private static final int POOL_COLOR = 0xE0050008;
     private static final int EDGE_COLOR = 0xA0401070;

@@ -15,7 +15,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull;
+import net.minecraft.world.entity.projectile.WitherSkull;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -119,7 +119,7 @@ public class WitherRainSkull extends WitherSkull {
     @Override
     protected void onHitEntity(EntityHitResult hitResult) {
         if (!(this.level() instanceof ServerLevel level)) return;
-        if (hitResult.getEntity().hurtServer(level, damageSource(), WeaponLevels.pick(DAMAGE, weaponLevel))
+        if (hitResult.getEntity().hurt(damageSource(), WeaponLevels.pick(DAMAGE, weaponLevel))
                 && hitResult.getEntity() instanceof LivingEntity target) {
             wither(target);
             reward(target);
@@ -152,7 +152,7 @@ public class WitherRainSkull extends WitherSkull {
             if (target == this.getOwner() || target == hitEntity || isHoldingWitherSword(target)) continue;
             double distance = target.position().distanceTo(this.position());
             if (distance > radius) continue;
-            if (target.hurtServer(level, damageSource(), (float) (damage * (1.0 - distance / radius)))) reward(target);
+            if (target.hurt(damageSource(), (float) (damage * (1.0 - distance / radius)))) reward(target);
         }
     }
 

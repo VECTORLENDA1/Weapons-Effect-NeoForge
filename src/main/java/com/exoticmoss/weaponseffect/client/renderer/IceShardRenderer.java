@@ -4,17 +4,17 @@ import com.exoticmoss.weaponseffect.entity.custom.IceShardEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.EntityRenderer;
+import com.exoticmoss.weaponseffect.util.render.SubmitNodeCollector;
+import com.exoticmoss.weaponseffect.util.render.StateEntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
-import net.minecraft.client.renderer.state.level.CameraRenderState;
+import com.exoticmoss.weaponseffect.util.render.EntityRenderState;
+import com.exoticmoss.weaponseffect.util.render.CameraRenderState;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
 
 /// Draws an ice shard as a 3D crystal: a long six-sided point, light blue and see-through,
 /// with a brighter core inside. It points where it is going and slowly spins.
-public class IceShardRenderer extends EntityRenderer<IceShardEntity, IceShardRenderer.State> {
+public class IceShardRenderer extends StateEntityRenderer<IceShardEntity, IceShardRenderer.State> {
     /// Size of the crystal (blocks): thickness, length of the front point and of the back point.
     private static final float RADIUS = 0.13F;
     private static final float FRONT = 0.55F;

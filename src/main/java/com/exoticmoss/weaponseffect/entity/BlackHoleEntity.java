@@ -13,7 +13,7 @@ import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
+import net.minecraft.world.entity.boss.EnderDragonPart;
 import net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase;
 import net.minecraft.world.entity.player.Player;
 import com.exoticmoss.weaponseffect.item.ModItems;
@@ -23,8 +23,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -258,7 +256,7 @@ public class BlackHoleEntity extends Entity {
         for (LivingEntity mob : level.getEntitiesOfClass(LivingEntity.class, this.getBoundingBox().inflate(range))) {
             if (mob == owner || mob.distanceTo(this) > range) continue;
             if (mob instanceof Player player && player.getMainHandItem().is(ModItems.WINGS_OF_DOOM.get())) continue;
-            mob.hurtServer(level, source, COLLAPSE_DAMAGE);
+            mob.hurt(source, COLLAPSE_DAMAGE);
             if (owner instanceof LivingEntity livingOwner) WeaponLevels.reward(livingOwner, ModItems.WINGS_OF_DOOM.get(), mob);
         }
         ShockwaveEntity.spawn(level, this.position(), (float) range, 0x50E0D8FF);
@@ -286,7 +284,7 @@ public class BlackHoleEntity extends Entity {
 
         // Like the /kill command: also works on players in creative
         living.invulnerableTime = 0;
-        living.kill(level);
+        living.kill();
         // Something stopped the death (e.g. armor that makes you immortal): force it
         if (living.isAlive()) {
             living.setHealth(0.0F);
@@ -300,10 +298,10 @@ public class BlackHoleEntity extends Entity {
 
     // The black hole is temporary: it is not saved with the world
     @Override
-    protected void readAdditionalSaveData(ValueInput input) {}
+    protected void readAdditionalSaveData(net.minecraft.nbt.CompoundTag input) {}
 
     @Override
-    protected void addAdditionalSaveData(ValueOutput output) {}
+    protected void addAdditionalSaveData(net.minecraft.nbt.CompoundTag output) {}
 
     @Override
     public boolean shouldBeSaved() {
@@ -312,7 +310,7 @@ public class BlackHoleEntity extends Entity {
 
     // Nothing can hurt a black hole
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
+    public boolean hurt(DamageSource source, float amount) {
         return false;
     }
 

@@ -1,7 +1,7 @@
 package com.exoticmoss.weaponseffect.level;
 
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -98,7 +98,7 @@ public final class EffectCredit {
     }
 
     private static boolean isSlime(LivingEntity mob) {
-        Identifier id = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
+        ResourceLocation id = BuiltInRegistries.ENTITY_TYPE.getKey(mob.getType());
         return id.getNamespace().equals("minecraft") && (id.getPath().equals("slime") || id.getPath().equals("magma_cube"));
     }
 

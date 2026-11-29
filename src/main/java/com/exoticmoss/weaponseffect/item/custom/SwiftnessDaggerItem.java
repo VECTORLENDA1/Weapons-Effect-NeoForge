@@ -1,0 +1,63 @@
+package com.exoticmoss.weaponseffect.item.custom;
+
+import com.exoticmoss.weaponseffect.entity.custom.DashEntity;
+import com.exoticmoss.weaponseffect.level.Abilities;
+import com.exoticmoss.weaponseffect.level.AbilityWeapon;
+import com.exoticmoss.weaponseffect.level.WeaponLevels;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+
+import java.util.function.Consumer;
+
+public class SwiftnessDaggerItem extends net.minecraft.world.item.SwordItem implements AbilityWeapon {
+    /// Time between two uses of the ability for each level { I, II, III, IV, V } (ticks, 20 = 1 second).
+    public static final int[] COOLDOWN_TICKS = {60, 50, 40, 30, 0};
+
+    public SwiftnessDaggerItem(net.minecraft.world.item.Tier tier, Properties pProperties) {
+        super(tier, pProperties);
+    }
+
+    @Override
+    public boolean hurtEnemy(ItemStack pStack, LivingEntity pTarget, LivingEntity pAttacker) {
+        WeaponLevels.rewardNormalHit(pStack, pAttacker);
+        pTarget.addEffect(new MobEffectInstance(MobEffects.POISON, 200, 4), pAttacker);
+        return super.hurtEnemy(pStack, pTarget, pAttacker);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack pStack, TooltipContext pContext, java.util.List<Component> pTooltip, TooltipFlag pTooltipFlag) {
+        pTooltip.add(Component.translatable("swiftness.dagger.tooltip").withStyle(ChatFormatting.WHITE));
+        pTooltip.add(Component.translatable("swiftness.line.2"));
+        pTooltip.add(Component.translatable("swiftness.immunities").withStyle(ChatFormatting.WHITE));
+        pTooltip.add(Component.translatable("swiftness.immunities.tooltip").withStyle(ChatFormatting.WHITE));
+        pTooltip.add(Component.translatable("swiftness.line.3"));
+        pTooltip.add(Component.translatable("swiftness.ability").withStyle(ChatFormatting.WHITE));
+        pTooltip.add(Component.translatable("swiftness.ability.name").withStyle(ChatFormatting.DARK_GRAY));
+        pTooltip.add(Component.translatable("swiftness.line.4"));
+        pTooltip.add(Component.translatable("swiftness.ability.description").withStyle(ChatFormatting.WHITE));
+        super.appendHoverText(pStack, pContext, pTooltip, pTooltipFlag);
+    }
+
+    // Right-click: the ability (a dash to where you aim, see DashEntity)
+    @Override
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        return com.exoticmoss.weaponseffect.level.Abilities.holder(useAbility(level, player, hand), player.getItemInHand(hand));
+    }
+
+    private InteractionResult useAbility(Level level, Player player, InteractionHand hand) {
+        // In the air only a few dashes until the player touches the ground again (see DashEntity.AIR_DASHES)
+        return Abilities.use(level, player, hand, COOLDOWN_TICKS, "item.swiftness.dagger.cooldown",
+                DashEntity::canDash, "weaponseffect.ability.air_dashes",
+                (server, user, weapon, weaponLevel) -> DashEntity.launch(server, user, weaponLevel));
+    }
+}
